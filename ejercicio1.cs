@@ -1,20 +1,21 @@
 
 //EJERCICIO 1 - COPIAR EN LA CLASE ARCHIVO
 
-  public void Ejer1EXAMEN(string NArch1, string NArchU, string NArchR,
-                          ref ArchSec A2, ref ArchSec A3)
+  // EJERCICIO 1: Crear archivo de elementos pares y frecuencias
+        public void ParesFrecuencia(string NArch1,
+                                    ref ArchSec A2, string NArch2,
+                                    ref ArchSec A3, string NArch3)
         {
-            int anterior, actual;
-            int cont, i;
+            int anterior, actual, frec;
 
             Abrir_Leer(NArch1);
-            A2.Abrir_Grabar(NArchU);
-            A3.Abrir_Grabar(NArchR);
+            A2.Abrir_Grabar(NArch2);
+            A3.Abrir_Grabar(NArch3);
 
             if (!VerifiFin())
             {
                 anterior = Leer();
-                cont = 1;
+                frec = 1;
 
                 while (!VerifiFin())
                 {
@@ -22,29 +23,25 @@
 
                     if (actual == anterior)
                     {
-                        cont++;
+                        frec++;
                     }
                     else
                     {
-                        if (cont == 1)
-                            A2.Grabar(anterior);
-                        else
+                        if (anterior % 2 == 0)
                         {
-                            for (i = 1; i <= cont; i++)
-                                A3.Grabar(anterior);
+                            A2.Grabar(anterior);
+                            A3.Grabar(frec);
                         }
 
                         anterior = actual;
-                        cont = 1;
+                        frec = 1;
                     }
                 }
 
-                if (cont == 1)
-                    A2.Grabar(anterior);
-                else
+                if (anterior % 2 == 0)
                 {
-                    for (i = 1; i <= cont; i++)
-                        A3.Grabar(anterior);
+                    A2.Grabar(anterior);
+                    A3.Grabar(frec);
                 }
             }
 
@@ -56,14 +53,15 @@
 
 // LLAMADA - COPIAR EN LA CLASE FORM1.CS
 
-            openFileDialog1.ShowDialog();
+           openFileDialog1.ShowDialog();
             string narch1 = openFileDialog1.FileName;
 
             saveFileDialog1.ShowDialog();
-            string narchU = saveFileDialog1.FileName;
+            string narch2 = saveFileDialog1.FileName;
 
             saveFileDialog1.ShowDialog();
-            string narchR = saveFileDialog1.FileName;
+            string narch3 = saveFileDialog1.FileName;
 
-            A1.Ejer1EXAMEN(narch1, narchU, narchR, ref A2, ref A3);
+            A1.ParesFrecuencia(narch1, ref A2, narch2,
+                              ref A3, narch3);
 
